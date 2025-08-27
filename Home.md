@@ -47,21 +47,7 @@ nohup /usr/bin/python3 /home/WLH_trade/0615/trading/apply_selected_para.py > /ho
 # 实盘阶段
 /home/WLH_trade/0615/trading/trading_box/run_margin_tradebot.sh
 
-# 数据库资料：
-## 1，无外部信息，加入norm和L2正则化
-    cur_study_name = f'ModelSelect-study-2023-10-23_norm_{rolling_len}-{date}-lambda_1{lambda_1}'
-    old_study_name = f'ModelSelect-study-2023-10-23_norm_{rolling_len}-{old_date}-lambda_1{lambda_1}'
-    db_name = f"rolling_select_strategy_model-2023-10-23_norm_{rolling_len}-lambda_1{lambda_1}.db"
-## 2，无外部信息，加入L2正则化
-    cur_study_name = f'ModelSelect-study-2023-10-19_norm_{rolling_len}-{date}-lambda_1{lambda_1}'
-    old_study_name = f'ModelSelect-study-2023-10-19_norm_{rolling_len}-{old_date}-lambda_1{lambda_1}'
-    db_name = f"rolling_select_strategy_model-2023-10-19_{rolling_len}-lambda_1{lambda_1}.db"
-## 3, 有外部信息：PCA，比特币价格涨跌幅，比特币价格涨跌幅波动率，比特币交易金额涨跌幅，比特币交易金额涨跌幅波动率。加入norm和L2正则化。外部信息是带入L2正则化一起优化。外部信息的lambda目前设置为和L2正则化一样。
-    cur_study_name = f'ModelSelect-study-2023-10-28_norm_{rolling_len}-{date}-lambda_1{lambda_1}_PCA'
-    old_study_name = f'ModelSelect-study-2023-10-28_norm_{rolling_len}-{old_date}-lambda_1{lambda_1}_PCA'
-    db_name = f"rolling_select_strategy_model-2023-10-28_norm_{rolling_len}-lambda_1{lambda_1}_PCA.db"
-## 4，新版有外部信息：PCA，比特币价格涨跌幅，比特币价格涨跌幅波动率，比特币交易金额涨跌幅，比特币交易金额涨跌幅波动率。加入norm和L2正则化。外部信息是带入L2正则化一起优化。外部信息的lambda目前设置为和L2正则化一样。
-    cur_study_name = f'ModelSelect-study-2023-12-10_norm_{rolling_len}-{date}-lambda_1{lambda_1}'
-    old_study_name = f'ModelSelect-study-2023-12-10_norm_{rolling_len}-{old_date}-lambda_1{lambda_1}'
-    db_name = f"rolling_select_strategy_model-2023-12-10_norm_{rolling_len}-lambda_1{lambda_1}.db"
-    lambda_1s=(0 0.1 0.15 0.2 0.3)
+tools：
+tools/filter_json_clean.py：检查策略在训练阶段的性能，有些策略或者指标不好训练。
+tools/run_trading.sh：启动环境和网络环境设置
+tools/DATABASE_RECOVERY_SOP.md：当数据库崩溃时如何处理
